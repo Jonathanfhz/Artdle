@@ -1,0 +1,76 @@
+/* === Imagen y blur === */
+
+.reveal-container {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.reveal-container img {
+    display: block;
+    width: 100%;
+    transition: filter 0.8s ease, opacity 0.5s ease;
+}
+
+.reveal-blur-3 { filter: blur(25px); opacity: 0.7; }
+.reveal-blur-2 { filter: blur(15px); opacity: 0.8; }
+.reveal-blur-1 { filter: blur(5px);  opacity: 0.9; }
+.reveal-clear  { filter: blur(0);   opacity: 1; }
+
+/* === Autocompletado === */
+
+.autocomplete-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    z-index: 9999;
+    display: none;
+    max-height: 180px;
+    overflow-y: auto;
+    border-radius: 4px;
+}
+
+.autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.autocomplete-item:hover {
+    background: #f0f0f0;
+}
+
+/* === Mosaico (modo difícil / maestro) === */
+
+.mosaico-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4x4 = 16 piezas */
+    grid-template-rows: repeat(4, 1fr);
+    pointer-events: none;
+}
+
+.mosaico-cell {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.mosaico-cell.revelado {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* === Selector de modo === */
+
+.modo-btn-group .btn {
+    min-width: 100px;
+}
+
+.modo-btn-group .btn.active {
+    background-color: #0d6efd;
+    color: #fff;
+}
